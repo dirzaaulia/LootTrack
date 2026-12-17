@@ -1,0 +1,32 @@
+LOOTTRACK -- PELACAK DISKON GAME LINTAS PLATFORM & GAME GRATIS
+
+Jangan pernah bayar kemahalan untuk beli game lagi. LootTrack mengindeks promo langsung dari toko game digital resmi di PC dan konsol, membandingkan harga antar toko, melacak riwayat harga, dan menampilkan game gratis terbatas -- semuanya dalam mata uang lokal Anda.
+
+FITUR UTAMA
+
+1. DISKON REAL-TIME PC & KONSOL
+Jelajahi ribuan promo game aktif yang diindeks langsung dari toko resmi:
+- PC: Steam, Epic Games Store, GOG, Humble Store, Fanatical, Green Man Gaming, Gamesplanet, DLGamer, GamersGate, Ubisoft Store, EA App, Battle.net, WinGameStore, MacGameStore, IndieGala, dan itch.io
+- Konsol: PlayStation Store, Xbox Store, dan Nintendo eShop
+
+2. RADAR GAME GRATIS (FREEBIES)
+Temukan game gratis 100% terbatas langsung dari toko resmi dan buka halaman klaim resminya dengan cepat.
+
+3. PERBANDINGAN HARGA & REKOR TERMURAH
+Ketuk promo apa pun untuk membandingkan harga antar toko digital, cek apakah harga mencapai rekor termurah (All-Time Low), dan lihat grafik riwayat harga.
+
+4. NOTIFIKASI TURUN HARGA & WATCHLIST
+Simpan game incaran ke watchlist dan pasang target harga untuk menerima notifikasi push saat harga turun sesuai target Anda.
+
+5. KONVERSI MATA UANG LOKAL
+Lihat semua harga dalam Rupiah (IDR) atau mata uang lainnya (USD, EUR, GBP, JPY, SGD, MYR, AUD, CAD) dengan kurs yang diperbarui rutin.
+
+6. FILTER LENGKAP & TEMA DARK/LIGHT
+Saring promo berdasarkan toko, persentase diskon, rentang harga, rating Steam, atau skor Metacritic dengan dukungan tema gelap dan terang yang nyaman di mata.
+
+PRIVASI & DUKUNGAN
+- Tidak perlu akun untuk menjelajahi promo dan game gratis.
+- LootTrack gratis digunakan dan didukung oleh iklan yang tidak mengganggu.
+- Kebijakan Privasi: https://lt.dirzaaulia.com/privacy
+- Pengembang: Dirza Aulia (dirzaaulia.com)
+- Dukungan: dirzaaulia11@gmail.com

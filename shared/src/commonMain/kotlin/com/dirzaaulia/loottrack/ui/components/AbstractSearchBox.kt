@@ -1,27 +1,30 @@
 package com.dirzaaulia.loottrack.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.dirzaaulia.loottrack.theme.NeonPinkPrimary
+import loottrack.shared.generated.resources.Res
+import loottrack.shared.generated.resources.search_hint
+import loottrack.shared.generated.resources.toolbar_filters
+import loottrack.shared.generated.resources.toolbar_filters_active
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun AbstractSearchBox(
@@ -30,73 +33,62 @@ fun AbstractSearchBox(
     onQueryChange: (String) -> Unit,
     onOpenFilterSheet: () -> Unit,
     modifier: Modifier = Modifier,
-    showFilterButton: Boolean = true
+    showFilterButton: Boolean = true,
 ) {
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically
+        modifier = modifier.fillMaxWidth().padding(horizontal = ToolbarTokens.padding),
+        horizontalArrangement = Arrangement.spacedBy(ToolbarTokens.spacing),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .height(42.dp)
-                .border(
-                    width = 0.8.dp,
-                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
-                )
-                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.6f))
-                .padding(horizontal = 14.dp),
-            contentAlignment = Alignment.CenterStart
+        OutlinedTextField(
+            value = query,
+            onValueChange = onQueryChange,
+            placeholder = { Text(stringResource(Res.string.search_hint), style = MaterialTheme.typography.bodyMedium) },
+            singleLine = true,
+            shape = RoundedCornerShape(ToolbarTokens.searchCorner),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surface,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                focusedBorderColor = MaterialTheme.colorScheme.primary,
+                unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+            ),
+            modifier = Modifier.weight(1f),
+        )
+        if (showFilterButton) FilterToggle(isFiltered, onOpenFilterSheet)
+    }
+}
+
+@Composable
+private fun FilterToggle(selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Box(modifier) {
+        Surface(
+            onClick = onClick,
+            shape = RoundedCornerShape(ToolbarTokens.searchCorner),
+            color = MaterialTheme.colorScheme.surface,
+            border = BorderStroke(
+                ToolbarTokens.borderWidth,
+                if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+            ),
+            modifier = Modifier.minimumInteractiveComponentSize(),
         ) {
-            if (query.isEmpty()) {
-                Text(
-                    text = "Search games or stores...",
-                    fontSize = 12.sp,
-                    letterSpacing = 0.5.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
-                )
-            }
-            BasicTextField(
-                value = query,
-                onValueChange = onQueryChange,
-                singleLine = true,
-                textStyle = TextStyle(
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.5.sp,
-                    color = MaterialTheme.colorScheme.onSurface
+            Text(
+                text = stringResource(if (selected) Res.string.toolbar_filters_active else Res.string.toolbar_filters),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(
+                    horizontal = ToolbarTokens.padding,
+                    vertical = ToolbarTokens.verticalPadding,
                 ),
-                cursorBrush = SolidColor(NeonPinkPrimary),
-                modifier = Modifier.fillMaxWidth()
             )
         }
-
-        if (showFilterButton) {
-            Spacer(modifier = Modifier.width(10.dp))
-
-            // Dedicated Advanced Filter Button
+        if (selected) {
             Box(
                 modifier = Modifier
-                    .height(42.dp)
-                    .border(
-                        width = if (isFiltered) 1.dp else 0.8.dp,
-                        color = if (isFiltered) NeonPinkPrimary else MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
-                    )
-                    .background(if (isFiltered) NeonPinkPrimary.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surface.copy(alpha = 0.6f))
-                    .clickable(onClick = onOpenFilterSheet)
-                    .padding(horizontal = 14.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = if (isFiltered) "FILTER *" else "FILTER",
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Black,
-                    letterSpacing = 1.5.sp,
-                    color = if (isFiltered) NeonPinkPrimary else MaterialTheme.colorScheme.onSurface
-                )
-            }
+                    .size(ToolbarTokens.filterDotSize)
+                    .align(Alignment.TopEnd)
+                    .background(MaterialTheme.colorScheme.primary, CircleShape),
+            )
         }
     }
 }

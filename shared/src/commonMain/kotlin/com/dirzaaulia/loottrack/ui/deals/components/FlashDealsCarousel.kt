@@ -1,244 +1,171 @@
 package com.dirzaaulia.loottrack.ui.deals.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import coil3.compose.AsyncImage
 import com.dirzaaulia.loottrack.model.CheapSharkDeal
-import com.dirzaaulia.loottrack.theme.CyanAccent
-import com.dirzaaulia.loottrack.theme.ElectricPurpleSecondary
-import com.dirzaaulia.loottrack.theme.NeonPinkPrimary
-import com.dirzaaulia.loottrack.ui.components.BannerAd
+import com.dirzaaulia.loottrack.ui.components.isAdsDisabledGlobal
+import com.dirzaaulia.loottrack.ui.prices.priceComparison
+import loottrack.shared.generated.resources.Res
+import loottrack.shared.generated.resources.deal_rating_subtitle
+import loottrack.shared.generated.resources.deal_top_discounts
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun FlashDealsCarousel(
     deals: List<CheapSharkDeal>,
     formatPrice: (String) -> String,
     onDealClick: (CheapSharkDeal) -> Unit,
-    isAlertSet: (CheapSharkDeal) -> Boolean = { false }
+    modifier: Modifier = Modifier,
+    isAlertSet: (CheapSharkDeal) -> Boolean = { false },
 ) {
-    val topDeals = deals.sortedByDescending { it.savings.toFloatOrNull() ?: 0f }.take(6)
-
-    if (topDeals.isNotEmpty()) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "FLASH DEALS",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Black,
-                    letterSpacing = 1.5.sp,
-                    color = NeonPinkPrimary
-                )
-            }
-
-            LazyRow(
-                contentPadding = PaddingValues(horizontal = 20.dp),
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                itemsIndexed(topDeals, key = { index, deal -> "flash_${deal.dealId}_$index" }) { index, deal ->
-                    FlashDealCard(
-                        deal = deal,
-                        formattedSalePrice = formatPrice(deal.salePrice),
-                        formattedNormalPrice = formatPrice(deal.normalPrice),
-                        isAlertSet = isAlertSet(deal),
-                        onClick = { onDealClick(deal) }
-                    )
-
-                    // Inline Flash Deal Ad Card following exact same card dimensions & design
-                    if (index == 2 && !com.dirzaaulia.loottrack.ui.components.isAdsDisabledGlobal) {
-                        FlashDealAdCard()
-                    }
-                }
-            }
+    val topDeals = remember(deals) {
+        deals.distinctBy { it.dealId }.sortedByDescending { it.savingsPercent() }.take(DealCardTokens.MAX_FLASH_DEALS)
+    }
+    if (topDeals.isEmpty()) return
+    val showAds = !isAdsDisabledGlobal
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DealCardTokens.spacing)) {
+        FlashDealsHeader()
+        LazyRow(
+            contentPadding = PaddingValues(horizontal = DealCardTokens.tightSpacing),
+            horizontalArrangement = Arrangement.spacedBy(DealCardTokens.spacing),
+        ) {
+            flashCards(topDeals, formatPrice, isAlertSet, onDealClick, showAds)
         }
     }
 }
 
 @Composable
-fun FlashDealAdCard() {
-    Box(
-        modifier = Modifier
-            .width(180.dp)
-            .height(210.dp)
-            .border(
-                width = 1.dp,
-                brush = Brush.verticalGradient(
-                    listOf(CyanAccent, ElectricPurpleSecondary)
-                ),
-                shape = RectangleShape
-            )
-            .background(MaterialTheme.colorScheme.surface)
+private fun FlashDealsHeader() {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(DealCardTokens.compactSpacing),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        BannerAd(modifier = Modifier.fillMaxSize())
+        Box(
+            modifier = Modifier
+                .width(DealCardTokens.sectionAccentWidth)
+                .height(DealCardTokens.sectionAccentHeight)
+                .background(MaterialTheme.colorScheme.primary, CircleShape),
+        )
+        Text(
+            text = stringResource(Res.string.deal_top_discounts),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+        )
+    }
+}
+
+private fun LazyListScope.flashCards(
+    deals: List<CheapSharkDeal>,
+    formatPrice: (String) -> String,
+    isAlertSet: (CheapSharkDeal) -> Boolean,
+    onClick: (CheapSharkDeal) -> Unit,
+    showAds: Boolean,
+) {
+    deals.forEachIndexed { index, deal ->
+        item(key = "flash_${deal.dealId}") {
+            FlashDealCard(deal, formatPrice(deal.salePrice), formatPrice(deal.normalPrice), isAlertSet(deal)) {
+                onClick(deal)
+            }
+        }
+        if (showAds && (index + 1) % DealCardTokens.FLASH_AD_INTERVAL == 0 && index < deals.lastIndex) {
+            item(key = "flash_ad_$index") { FlashDealAdCard() }
+        }
     }
 }
 
 @Composable
 private fun FlashDealCard(
     deal: CheapSharkDeal,
-    formattedSalePrice: String,
-    formattedNormalPrice: String,
+    sale: String,
+    regular: String,
     isAlertSet: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
-    val savings = deal.savings.toFloatOrNull()?.toInt() ?: 0
-
-    Box(
-        modifier = Modifier
-            .width(180.dp)
-            .height(210.dp)
-            .border(
-                width = if (isAlertSet) 1.dp else 1.dp,
-                brush = Brush.verticalGradient(
-                    if (isAlertSet) listOf(CyanAccent, CyanAccent.copy(alpha = 0.3f))
-                    else listOf(NeonPinkPrimary.copy(alpha = 0.8f), Color.Transparent)
-                ),
-                shape = RectangleShape
-            )
-            .background(MaterialTheme.colorScheme.surface)
-            .clickable(onClick = onClick)
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(DealCardTokens.cardCorner),
+        color = DealCardTokens.cardSurface,
+        border = BorderStroke(DealCardTokens.borderWidth, DealCardTokens.cardBorder),
+        modifier = Modifier.width(DealCardTokens.flashWidth),
     ) {
-        Column(modifier = Modifier.fillMaxSize()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(115.dp)
-            ) {
-                AsyncImage(
-                    model = deal.thumb,
-                    contentDescription = deal.title,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
-                )
-
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(Color.Transparent, MaterialTheme.colorScheme.surface)
-                            )
-                        )
-                )
-
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.TopStart)
-                        .background(NeonPinkPrimary)
-                        .padding(horizontal = 8.dp, vertical = 4.dp)
-                ) {
-                    Text(
-                        text = "-$savings%",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Black,
-                        color = Color.White
-                    )
-                }
-
-                if (isAlertSet) {
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .background(Color(0xFF17122B))
-                            .border(1.dp, CyanAccent)
-                            .padding(horizontal = 6.dp, vertical = 2.dp)
-                    ) {
-                        Text(
-                            text = "ALERT SET",
-                            fontSize = 8.sp,
-                            fontWeight = FontWeight.Black,
-                            letterSpacing = 0.5.sp,
-                            color = CyanAccent
-                        )
-                    }
-                }
-            }
-
+        Column {
+            DealArtwork(deal, isAlertSet, Modifier.height(DealCardTokens.gridCoverHeight), compactDeckBadge = true)
             Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(10.dp),
-                verticalArrangement = Arrangement.SpaceBetween
+                modifier = Modifier.padding(DealCardTokens.cardPadding),
+                verticalArrangement = Arrangement.spacedBy(DealCardTokens.tightSpacing),
             ) {
+                DealCardTitle(deal.title)
                 Text(
-                    text = deal.title.uppercase(),
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.5.sp,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    text = stringResource(Res.string.deal_rating_subtitle, deal.dealRating),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column {
-                        Text(
-                            text = formattedSalePrice,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Black,
-                            color = NeonPinkPrimary
-                        )
-                        Text(
-                            text = formattedNormalPrice,
-                            fontSize = 10.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                            textDecoration = TextDecoration.LineThrough
-                        )
-                    }
-
-                    Box(
-                        modifier = Modifier
-                            .border(1.dp, if (isAlertSet) CyanAccent else NeonPinkPrimary)
-                            .background(if (isAlertSet) CyanAccent.copy(alpha = 0.15f) else Color.Transparent)
-                            .padding(horizontal = 8.dp, vertical = 4.dp)
-                    ) {
-                        Text(
-                            text = if (isAlertSet) "ACTIVE" else "GET",
-                            fontSize = 9.sp,
-                            fontWeight = FontWeight.Black,
-                            letterSpacing = 1.sp,
-                            color = if (isAlertSet) CyanAccent else NeonPinkPrimary
-                        )
-                    }
-                }
+                HorizontalDivider(color = DealCardTokens.cardBorder.copy(alpha = DealCardTokens.DIVIDER_ALPHA))
+                FlashDealFooter(deal = deal, sale = sale, regular = regular)
             }
         }
     }
+}
+
+@Composable
+private fun FlashDealFooter(deal: CheapSharkDeal, sale: String, regular: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        DealPrices(
+            sale,
+            regular,
+            showRegular = priceComparison(deal.salePrice, deal.normalPrice)?.regular != null,
+            compact = true,
+        )
+        Surface(
+            shape = RoundedCornerShape(DealCardTokens.badgeCorner),
+            color = DealCardTokens.catalogSurface,
+            border = BorderStroke(DealCardTokens.borderWidth, DealCardTokens.cardBorder),
+            modifier = Modifier.size(DealCardTokens.flashPlusButtonSize),
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Text(
+                    text = "+",
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun FlashDealAdCard(modifier: Modifier = Modifier) {
+    FlashAdContent(modifier)
 }

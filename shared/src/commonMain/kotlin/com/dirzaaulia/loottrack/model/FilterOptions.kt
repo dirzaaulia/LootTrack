@@ -8,16 +8,16 @@ data class FilterOptions(
     val minMetacritic: Int? = null,
     val selectedStoreId: String? = null,
     val onSaleOnly: Boolean = false,
-    val queryTitle: String = ""
+    val deckCompatibleOnly: Boolean = false,
+    val queryTitle: String = "",
 ) {
-    fun isFiltered(): Boolean {
-        return sortBy != "Deal Rating" ||
-                lowerPriceStr.isNotBlank() ||
-                upperPriceStr.isNotBlank() ||
-                minSteamRating != null ||
-                minMetacritic != null ||
-                selectedStoreId != null ||
-                onSaleOnly ||
-                queryTitle.isNotBlank()
-    }
+    fun isFiltered(): Boolean = sortBy != "Deal Rating" ||
+        lowerPriceStr.isNotBlank() ||
+        upperPriceStr.isNotBlank() ||
+        minSteamRating != null ||
+        minMetacritic != null ||
+        selectedStoreId != null ||
+        onSaleOnly ||
+        deckCompatibleOnly ||
+        queryTitle.isNotBlank()
 }

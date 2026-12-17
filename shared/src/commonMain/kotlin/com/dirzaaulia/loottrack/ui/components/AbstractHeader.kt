@@ -1,105 +1,137 @@
 package com.dirzaaulia.loottrack.ui.components
 
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import com.dirzaaulia.loottrack.model.AppCurrency
-import com.dirzaaulia.loottrack.theme.NeonPinkPrimary
+import loottrack.shared.generated.resources.Res
+import loottrack.shared.generated.resources.brand_loot
+import loottrack.shared.generated.resources.brand_pro
+import loottrack.shared.generated.resources.brand_track
+import loottrack.shared.generated.resources.currency_select
+import loottrack.shared.generated.resources.toolbar_tagline
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun AbstractEditorialHeader(
     isDarkTheme: Boolean,
     selectedCurrency: AppCurrency,
     onToggleTheme: () -> Unit,
-    onOpenCurrencySheet: () -> Unit
+    onOpenCurrencySheet: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    Box(
-        modifier = Modifier
+    Row(
+        modifier = modifier
             .fillMaxWidth()
-            .border(
-                width = 0.5.dp,
-                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)
+            .padding(horizontal = ToolbarTokens.padding, vertical = ToolbarTokens.verticalPadding),
+        horizontalArrangement = Arrangement.spacedBy(ToolbarTokens.spacing),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        HeaderBrand(Modifier.weight(1f))
+        CurrencyPill(selectedCurrency, onOpenCurrencySheet)
+        ThemeToggle(isDarkTheme, onToggleTheme)
+    }
+}
+
+@Composable
+private fun HeaderBrand(modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(ToolbarTokens.tightSpacing)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(ToolbarTokens.compactSpacing),
+        ) {
+            Text(
+                text = buildAnnotatedString {
+                    append(stringResource(Res.string.brand_loot))
+                    withStyle(SpanStyle(color = MaterialTheme.colorScheme.primary)) {
+                        append(stringResource(Res.string.brand_track))
+                    }
+                },
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.ExtraBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
-            .padding(horizontal = 20.dp, vertical = 14.dp)
+            ProBadge()
+        }
+        Text(
+            text = stringResource(Res.string.toolbar_tagline),
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.primary,
+        )
+    }
+}
+
+@Composable
+private fun ProBadge() {
+    Surface(
+        shape = RoundedCornerShape(ToolbarTokens.proCorner),
+        color = ToolbarTokens.proBadgeBg,
+        border = BorderStroke(ToolbarTokens.borderWidth, ToolbarTokens.proBadgeBorder),
+    ) {
+        Text(
+            text = stringResource(Res.string.brand_pro),
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.secondary,
+            modifier = Modifier.padding(
+                horizontal = ToolbarTokens.badgeHorizontal,
+                vertical = ToolbarTokens.badgeVertical,
+            ),
+        )
+    }
+}
+
+@Composable
+private fun CurrencyPill(selectedCurrency: AppCurrency, onClick: () -> Unit) {
+    val currencyLabel = stringResource(Res.string.currency_select, selectedCurrency.code.uppercase())
+    Surface(
+        onClick = onClick,
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(ToolbarTokens.borderWidth, MaterialTheme.colorScheme.outline),
+        modifier = Modifier.minimumInteractiveComponentSize().semantics { contentDescription = currencyLabel },
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            modifier = Modifier.padding(
+                horizontal = ToolbarTokens.pillHorizontal,
+                vertical = ToolbarTokens.pillVertical,
+            ),
+            horizontalArrangement = Arrangement.spacedBy(ToolbarTokens.compactSpacing),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column {
-                Text(
-                    text = "LOOTTRACK",
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Black,
-                    letterSpacing = 2.5.sp,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = "GAME DEALS",
-                    fontSize = 9.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.5.sp,
-                    color = NeonPinkPrimary
-                )
-            }
-
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                // Currency Selector Pill
-                Box(
-                    modifier = Modifier
-                        .border(
-                            width = 1.dp,
-                            color = NeonPinkPrimary.copy(alpha = 0.8f)
-                        )
-                        .clickable(onClick = onOpenCurrencySheet)
-                        .padding(horizontal = 10.dp, vertical = 6.dp)
-                ) {
-                    Text(
-                        text = selectedCurrency.symbol,
-                        fontSize = 9.sp,
-                        fontWeight = FontWeight.Black,
-                        letterSpacing = 1.sp,
-                        color = NeonPinkPrimary
-                    )
-                }
-
-                Spacer(modifier = Modifier.width(8.dp))
-
-                // Dark/Light Theme Toggle Pill
-                Box(
-                    modifier = Modifier
-                        .border(
-                            width = 1.dp,
-                            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)
-                        )
-                        .clickable(onClick = onToggleTheme)
-                        .padding(horizontal = 10.dp, vertical = 6.dp)
-                ) {
-                    Text(
-                        text = if (isDarkTheme) "DARK" else "LIGHT",
-                        fontSize = 9.sp,
-                        fontWeight = FontWeight.Black,
-                        letterSpacing = 1.sp,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                }
-            }
+            Text(
+                text = selectedCurrency.symbol,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                text = selectedCurrency.code.uppercase(),
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
         }
     }
 }

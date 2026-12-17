@@ -1,0 +1,6 @@
+title: LootTrack backend
+description: Verify Firebase Auth revocation and deliver FCM messages
+stage: GA
+includedPermissions:
+  - firebaseauth.users.get
+  - cloudmessaging.messages.create

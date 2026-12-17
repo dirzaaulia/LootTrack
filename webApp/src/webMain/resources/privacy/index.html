@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LootTrack - Privacy Policy</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <style>
         :root {
             --bg-color: #090710;
@@ -116,19 +119,48 @@
         <h2>1. OVERVIEW</h2>
         <p>LootTrack is a video game deal aggregation and price tracking application built for Android and Web. We value your trust and are dedicated to protecting your privacy. This policy outlines how information is handled within the application.</p>
 
-        <h2>2. DATA COLLECTION & PRICE ALERTS</h2>
-        <p>LootTrack does not collect, track, or sell personal identifiers, location data, contacts, or financial details.</p>
-        <p>When you voluntarily set a Price Alert in LootTrack, your email address and requested target price are transmitted securely to our notification infrastructure solely to send automated email alerts when game deals reach your target price.</p>
+        <h2>2. ACCOUNTS, LOCAL DATA &amp; PRICE ALERTS</h2>
+        <p>Browsing deals does not require an account. Cached deals, preferences and local watchlists are
+            stored on your device. Optional account and push features operate when configured by the service.</p>
+        <p>Saving a guest alert or enabling notifications creates a silent Firebase identity for this installation.
+No email address or Google sign-in is required. The backend stores that identity with saved game IDs,
+target prices and, when notifications are enabled, the device notification token.
+Clearing app data can remove access to guest alerts. Browsing alone does not create a guest identity.</p>
+<p>Signing in with Google shares your Google identity and email with Firebase Authentication.
+            LootTrack stores your Firebase user ID and verified email with the game IDs and target prices you save.
+            LootTrack never asks for or stores your Google password.</p>
+        <p>Android sign-in tokens are encrypted using Android Keystore and excluded from backup.
+            Web and desktop sign-in sessions are held in memory for the running session.</p>
+        <p>If you enable Android push notifications, your Firebase Messaging device token is registered
+            with your account to deliver price alerts. Notifications require your consent and, where required,
+            Android notification permission. Legacy email alert registration is retired.</p>
 
-        <h2>3. THIRD-PARTY SERVICES & APIS</h2>
-        <p>LootTrack retrieves deal listings, stores, and currency conversion data using the following public APIs:</p>
+        <h2>3. THIRD-PARTY SERVICES &amp; APIS</h2>
         <ul>
-            <li><strong>CheapShark API:</strong> Provides game deals, store comparison, price histories, and price alert registration.</li>
-            <li><strong>FawazAhmed Currency API:</strong> Provides real-time currency conversion rates.</li>
+            <li><strong>Firebase Authentication and Cloud Messaging:</strong> Account verification and optional
+                Android notifications. See <a href="https://firebase.google.com/support/privacy">Firebase privacy</a>.</li>
+            <li><strong>Oracle-hosted LootTrack backend:</strong> Authenticated alert
+                registration, device tokens and notification delivery. Network requests expose normal connection
+                metadata, such as IP addresses, to the infrastructure handling the request.</li>
+            <li><strong>CheapShark, GamerPower and Steam:</strong> Deals, giveaways, store details and optional
+                public Steam wishlist/Steam Deck data.</li>
+            <li><strong>SteamDB:</strong> Optional external links open recorded Steam price history in your browser.
+SteamDB receives normal browser connection information when you open those links.</li>
+<li><strong>FawazAhmed Currency API:</strong> Currency conversion rates.</li>
+            <li><strong>Google AdMob on Android:</strong> Advertising requests may process device identifiers
+                and connection information. See
+                <a href="https://policies.google.com/technologies/ads">Google advertising privacy</a>.</li>
         </ul>
+        <p>LootTrack does not request contacts, precise location or payment details, and does not sell account data.</p>
 
-        <h2>4. YOUR DATA RIGHTS & DELETION</h2>
-        <p>You may delete any active price alert at any time directly in the Watchlist tab inside the LootTrack application. Deleting an alert immediately removes your registration from our active alert index.</p>
+        <h2>4. YOUR DATA RIGHTS &amp; DELETION</h2>
+        <p>Delete an authenticated price alert in the app to remove its server registration and delivery history.
+            Server deletion requires a successful connection; local legacy entries can be removed on the device.
+            Disable push or sign out to opt out on the current device and attempt token removal.
+            Signing out does not delete your account or alerts on other devices.</p>
+        <p>For account deletion or removal of historical email registrations, contact the developer below
+            from your registered email address. Identity verification may be required.
+            Clearing app/browser storage removes local data and sessions, but does not remove server records.</p>
 
         <h2>5. CONTACT US</h2>
         <p>If you have any questions regarding this Privacy Policy, please contact the developer at <a href="mailto:dirzaaulia@gmail.com">dirzaaulia@gmail.com</a> or visit <a href="https://dirzaaulia.com" target="_blank">dirzaaulia.com</a>.</p>

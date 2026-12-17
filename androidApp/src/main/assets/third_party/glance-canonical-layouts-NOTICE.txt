@@ -1,0 +1,11 @@
+Glance canonical layouts
+Copyright 2023 The Android Open Source Project
+
+FreeGameWidgetLayout.kt, FreeGameWidgetComponents.kt and FreeGameWidgetContent.kt
+adapt the AOSP text-with-image canonical layout:
+https://github.com/android/platform-samples/tree/main/samples/user-interface/appwidgets
+
+LootTrack changes split the layout into smaller components, bind the real cached
+giveaways feed, use localized resources and add compact-size and claim handling.
+
+Licensed under Apache License 2.0. See Apache-2.0.txt in this directory.

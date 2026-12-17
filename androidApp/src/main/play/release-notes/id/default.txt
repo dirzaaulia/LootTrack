@@ -1,0 +1,6 @@
+LootTrack - Diskon Game PC & Konsol, Data Toko Langsung & Peningkatan UI
+
+- Menggunakan 100% sumber data toko resmi langsung tanpa agregator pihak ketiga
+- Menambah dukungan toko PC dan konsol serta perbandingan harga lintas toko
+- Tampilan detail promo baru dengan banner hero penuh dan judul game utuh
+- Peningkatan animasi shimmer Freebies Radar dan stabilitas aplikasi

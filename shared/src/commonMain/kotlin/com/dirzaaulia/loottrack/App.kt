@@ -1,44 +1,59 @@
 package com.dirzaaulia.loottrack
 
-import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil3.ImageLoader
+import coil3.compose.setSingletonImageLoaderFactory
+import coil3.network.ktor3.KtorNetworkFetcherFactory
+import coil3.request.crossfade
+import com.dirzaaulia.loottrack.auth.CloudSessionEffects
 import com.dirzaaulia.loottrack.theme.LootTrackTheme
 import com.dirzaaulia.loottrack.ui.deals.DealsScreen
 import com.dirzaaulia.loottrack.ui.splash.SplashScreen
 import com.dirzaaulia.loottrack.utils.isComposeSplashEnabled
-import com.dirzaaulia.loottrack.viewmodel.DealsUiState
 import com.dirzaaulia.loottrack.viewmodel.DealsViewModel
-import org.koin.compose.KoinContext
-import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun App(
-    viewModel: DealsViewModel = koinInject()
+    modifier: Modifier = Modifier,
+    viewModel: DealsViewModel = koinViewModel(),
+    openGiveaways: Boolean = false,
+    onConsumeGiveaways: () -> Unit = {},
 ) {
-    val systemDark = isSystemInDarkTheme()
-    var isDarkTheme by remember { mutableStateOf(systemDark) }
+    setSingletonImageLoaderFactory { context ->
+        ImageLoader.Builder(context)
+            .components {
+                add(KtorNetworkFetcherFactory())
+            }
+            .crossfade(true)
+            .build()
+    }
+    CloudSessionEffects()
+    var isDarkTheme by remember { mutableStateOf(true) }
     var showSplash by remember { mutableStateOf(isComposeSplashEnabled()) }
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    val isDataReady = uiState !is DealsUiState.Loading
-
     LootTrackTheme(darkTheme = isDarkTheme) {
-        KoinContext {
+        Surface(modifier.fillMaxSize()) {
             if (showSplash) {
                 SplashScreen(
-                    isDataReady = isDataReady,
-                    onSplashFinished = { showSplash = false }
+                    isDataReady = !uiState.isLoading,
+                    onFinish = { showSplash = false },
                 )
             } else {
                 DealsScreen(
                     isDarkTheme = isDarkTheme,
                     onToggleTheme = { isDarkTheme = !isDarkTheme },
-                    viewModel = viewModel
+                    openGiveaways = openGiveaways,
+                    onConsumeGiveaways = onConsumeGiveaways,
                 )
             }
         }

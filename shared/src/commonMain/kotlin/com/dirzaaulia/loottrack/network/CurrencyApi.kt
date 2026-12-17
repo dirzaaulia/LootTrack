@@ -1,50 +1,47 @@
 package com.dirzaaulia.loottrack.network
 
-import com.dirzaaulia.loottrack.model.CurrencyResponse
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.request.get
 import io.ktor.serialization.kotlinx.json.json
+import kotlinx.coroutines.CancellationException
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-
-private val DefaultFallbackRates = mapOf(
-    "idr" to 15800.0,
-    "eur" to 0.92,
-    "gbp" to 0.79,
-    "jpy" to 152.0,
-    "sgd" to 1.34,
-    "myr" to 4.42,
-    "aud" to 1.52,
-    "cad" to 1.38
-)
 
 class CurrencyApi(engine: HttpClientEngine) {
     private val client = HttpClient(engine) {
+        expectSuccess = true
         install(ContentNegotiation) {
-            json(Json {
-                ignoreUnknownKeys = true
-                isLenient = true
-            })
+            json(Json { ignoreUnknownKeys = true })
+        }
+        install(HttpTimeout) {
+            requestTimeoutMillis = 30_000
+            connectTimeoutMillis = 15_000
+            socketTimeoutMillis = 30_000
         }
     }
 
-    suspend fun getUsdExchangeRates(): Map<String, Double> {
-        return try {
-            val response: CurrencyResponse = client
-                .get("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json")
-                .body()
-            response.usd.ifEmpty { DefaultFallbackRates }
-        } catch (e: Exception) {
-            try {
-                val response: CurrencyResponse = client
-                    .get("https://latest.currency-api.pages.dev/v1/currencies/usd.json")
-                    .body()
-                response.usd.ifEmpty { DefaultFallbackRates }
-            } catch (_: Exception) {
-                DefaultFallbackRates
-            }
+    /** An empty map means rates are unavailable; callers must not invent a conversion. */
+    suspend fun getUsdExchangeRates(): Map<String, Double> = try {
+        rates("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json")
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        try {
+            rates("https://latest.currency-api.pages.dev/v1/currencies/usd.json")
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            emptyMap()
         }
     }
+
+    private suspend fun rates(url: String): Map<String, Double> =
+        client.get(url).body<CurrencyResponseDto>().usd.filterValues { it.isFinite() && it > 0 }
 }
+
+@Serializable
+private data class CurrencyResponseDto(val usd: Map<String, Double> = emptyMap())

@@ -1,0 +1,26 @@
+# Additive site blocks for the existing Caddy instance.
+# Uses its existing HTTPS listener; no new host/firewall port.
+lt.dirzaaulia.com {
+    encode zstd gzip
+    header X-Content-Type-Options nosniff
+
+    @wasm path *.wasm
+    header @wasm >Cache-Control "public, max-age=31536000, immutable"
+
+    @backend path /go/* /api/* /healthz
+    handle @backend {
+        reverse_proxy loottrack-backend:8088
+    }
+
+    handle {
+        reverse_proxy https://loottrack-app.web.app {
+            header_up Host loottrack-app.web.app
+        }
+    }
+}
+
+loottrack.168.110.196.30.sslip.io {
+    encode zstd gzip
+    reverse_proxy loottrack-backend:8088
+    header X-Content-Type-Options nosniff
+}

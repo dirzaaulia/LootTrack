@@ -1,0 +1,32 @@
+LOOTTRACK -- MULTI-PLATFORM GAME DEALS & FREEBIES RADAR
+
+Never overpay for a game again. LootTrack indexes deals directly from official PC and console digital storefronts, compares prices across stores, tracks price history, and surfaces active free game giveaways -- all displayed in your local currency.
+
+CORE FEATURES
+
+1. REAL-TIME MULTI-PLATFORM DEAL DISCOVERY
+Browse thousands of active game deals indexed directly from PC and console stores, including:
+- PC: Steam, Epic Games Store, GOG, Humble Store, Fanatical, Green Man Gaming, Gamesplanet, DLGamer, GamersGate, Ubisoft Store, EA App, Battle.net, WinGameStore, MacGameStore, IndieGala, and itch.io
+- Console: PlayStation Store, Xbox Store, and Nintendo eShop
+
+2. FREEBIES RADAR
+Discover 100%-off limited-time giveaways and free games directly from official storefronts and open the store claim page directly to claim them.
+
+3. CROSS-STORE PRICE COMPARISON & HISTORICAL LOWS
+Tap any deal to compare offers across every tracked digital store side by side, check whether a price hits an all-time low, and review local price history charts.
+
+4. PRICE DROP ALERTS & WATCHLIST
+Save games to your watchlist and set target prices to receive instant push notifications when a deal hits your target.
+
+5. MULTI-CURRENCY CONVERTER
+View prices in USD, IDR, EUR, GBP, JPY, SGD, MYR, AUD, or CAD with daily updated exchange rates.
+
+6. POWERFUL FILTERING & SORTING
+Filter by store, discount percentage, price range, Steam user rating, or Metacritic score, and switch seamlessly between Dark and Light themes.
+
+PRIVACY & SUPPORT
+- No account is required to browse deals and freebies.
+- LootTrack is free to use and supported by non-intrusive ads.
+- Privacy Policy: https://lt.dirzaaulia.com/privacy
+- Developer: Dirza Aulia (dirzaaulia.com)
+- Support: dirzaaulia11@gmail.com

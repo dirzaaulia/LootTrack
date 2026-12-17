@@ -1,4 +1,16 @@
 {
+  "auth": {
+    "authorizedDomains": [
+      "localhost",
+      "loottrack-app.web.app",
+      "loottrack-app.firebaseapp.com",
+      "lt.dirzaaulia.com"
+    ],
+    "providers": {
+      "emailPassword": false,
+      "anonymous": true
+    }
+  },
   "hosting": {
     "public": "webApp/build/dist/wasmJs/productionExecutable",
     "ignore": [
@@ -8,11 +20,56 @@
     ],
     "headers": [
       {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Cross-Origin-Opener-Policy",
+            "value": "same-origin"
+          },
+          {
+            "key": "Cross-Origin-Embedder-Policy",
+            "value": "credentialless"
+          }
+        ]
+      },
+      {
+        "source": "/sign-in/**",
+        "headers": [
+          { "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" },
+          { "key": "Cross-Origin-Embedder-Policy", "value": "unsafe-none" },
+          { "key": "Cache-Control", "value": "no-store" },
+          { "key": "Referrer-Policy", "value": "no-referrer" },
+          { "key": "X-Frame-Options", "value": "DENY" }
+        ]
+      },
+      {
         "source": "**/*.wasm",
         "headers": [
           {
             "key": "Content-Type",
             "value": "application/wasm"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        "source": "**/*.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
+      },
+      {
+        "source": "/index.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
           }
         ]
       }

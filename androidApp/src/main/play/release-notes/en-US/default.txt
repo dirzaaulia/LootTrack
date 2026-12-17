@@ -1,0 +1,6 @@
+LootTrack - Multi-Platform Game Deals, Direct Store Engine & UI Polish
+
+- Replaced all third-party deal/freebie aggregators with 100% direct first-party store ingestion
+- Expanded supported PC and console stores with cross-store price comparison
+- Redesigned Deals Detail bottom sheet with an immersive full-bleed hero banner and full untruncated titles
+- Improved Freebies Radar shimmer loading and Play Store compatibility

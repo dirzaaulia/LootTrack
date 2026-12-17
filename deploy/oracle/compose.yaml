@@ -1,0 +1,62 @@
+name: loottrack
+services:
+  loottrack-backend:
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+    image: loottrack-backend:local
+    container_name: loottrack-backend
+    restart: unless-stopped
+    init: true
+    user: "${LOOTTRACK_UID:-1000}:${LOOTTRACK_GID:-1000}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    cpus: 0.5
+    mem_limit: 512m
+    memswap_limit: 512m
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+          pids: 128
+    environment:
+      PORT: "8088"
+      PGHOST: jarvis-postgres
+      PGDATABASE: loottrack
+      PGUSER: loottrack
+      PGPASSWORD_FILE: /run/secrets/loottrack_database_password
+      FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:?Set the confirmed Firebase project}
+      GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/loottrack_firebase_admin
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:?Set exact HTTPS application origins}
+      PUBLIC_API_ORIGIN: ${PUBLIC_API_ORIGIN:-https://lt.dirzaaulia.com}
+    secrets:
+      - loottrack_database_password
+      - loottrack_firebase_admin
+    networks: [jarvis_net]
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8088/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+networks:
+  jarvis_net:
+    external: true
+    name: ${JARVIS_NETWORK_NAME:-jarvis_net}
+secrets:
+  loottrack_database_password:
+    file: ${LOOTTRACK_DATABASE_PASSWORD_FILE:?Set the dedicated database password file}
+  loottrack_firebase_admin:
+    file: ${LOOTTRACK_FIREBASE_ADMIN_FILE:?Set the Firebase service account credential file}

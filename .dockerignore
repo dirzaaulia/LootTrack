@@ -1,0 +1,12 @@
+**
+!backend/
+!backend/package.json
+!backend/package-lock.json
+!backend/Dockerfile
+!backend/src/
+!backend/src/**
+!backend/migrations/
+!backend/migrations/**
+!cloudflare-worker/
+!cloudflare-worker/src/
+!cloudflare-worker/src/**

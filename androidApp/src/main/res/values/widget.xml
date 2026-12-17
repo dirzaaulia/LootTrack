@@ -1,0 +1,10 @@
+<resources>
+    <integer name="free_game_widget_target_cell_width">4</integer>
+    <integer name="free_game_widget_target_cell_height">2</integer>
+    <dimen name="free_game_widget_min_width">256dp</dimen>
+    <dimen name="free_game_widget_min_height">115dp</dimen>
+    <dimen name="free_game_widget_min_resize_width">120dp</dimen>
+    <dimen name="free_game_widget_min_resize_height">115dp</dimen>
+    <dimen name="free_game_widget_max_resize_width">624dp</dimen>
+    <dimen name="free_game_widget_max_resize_height">422dp</dimen>
+</resources>

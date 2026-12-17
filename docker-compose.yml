@@ -1,0 +1,65 @@
+services:
+  loottrack-postgres:
+    image: postgres:16-alpine
+    container_name: loottrack-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: loottrack
+      POSTGRES_USER: loottrack
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+    secrets:
+      - pg_password
+    volumes:
+      - loottrack_postgres_data:/var/lib/postgresql/data
+    networks:
+      - loottrack_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U loottrack -d loottrack"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  loottrack-backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: loottrack-backend
+    restart: unless-stopped
+    depends_on:
+      loottrack-postgres:
+        condition: service_healthy
+    env_file:
+      - ./backend/.env
+    secrets:
+      - pg_password
+      - firebase_credentials
+      - steam_api_key
+    ports:
+      # Bound to 127.0.0.1 so reverse proxy (Caddy/Nginx) handles SSL
+      - "127.0.0.1:8088:8088"
+    networks:
+      - loottrack_net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8088/healthz || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+secrets:
+  pg_password:
+    file: ./secrets/pg_password.txt
+  firebase_credentials:
+    file: ./secrets/firebase_credentials.json
+  steam_api_key:
+    file: ./secrets/steam_api_key.txt
+
+volumes:
+  loottrack_postgres_data:
+    name: loottrack_postgres_data
+
+networks:
+  loottrack_net:
+    name: loottrack_net
+    driver: bridge

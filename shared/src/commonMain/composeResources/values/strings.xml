@@ -1,0 +1,361 @@
+<resources>
+    <!-- App & Desktop -->
+    <string name="app_name" translatable="false">LootTrack</string>
+    <string name="desktop_open">Open LootTrack</string>
+    <string name="desktop_exit">Exit</string>
+    <string name="desktop_price_title">Price drop: %1$s</string>
+    <string name="desktop_price_message">Now USD %1$s (target USD %2$s)</string>
+
+    <!-- Splash -->
+    <string name="splash_title" translatable="false">LootTrack</string>
+    <string name="splash_tagline">PC game deals and free games</string>
+    <string name="splash_loading">Loading game deals</string>
+
+    <!-- Navigation & Toolbar -->
+    <string name="nav_deals">Deals</string>
+    <string name="nav_saved">Saved</string>
+    <string name="nav_info">Info</string>
+    <string name="nav_freebies">Freebies</string>
+    <string name="search_hint">Search PC games, DLC, Steam keys…</string>
+    <string name="brand_loot" translatable="false">Loot</string>
+    <string name="brand_track" translatable="false">Track</string>
+    <string name="brand_pro" translatable="false">PRO</string>
+    <string name="toolbar_tagline">Game deals &amp; tracker</string>
+    <string name="toolbar_light">Light</string>
+    <string name="toolbar_dark">Dark</string>
+    <string name="toolbar_switch_light">Switch to light theme</string>
+    <string name="toolbar_switch_dark">Switch to dark theme</string>
+    <string name="toolbar_filters">Filters</string>
+    <string name="toolbar_filters_active">Filters active</string>
+    <string name="dialog_close_panel">Close panel</string>
+    <string name="ad_attribution">Ad</string>
+    <string name="ad_sponsored_badge">SPONSORED</string>
+    <string name="ad_hero_rating">4.8 &#183; Free</string>
+    <string name="ad_hero_title" translatable="false">Google Ads for Gaming</string>
+    <string name="ad_hero_subtitle">Reach 1B+ active gamers worldwide live.</string>
+    <string name="ad_hero_cta">Install</string>
+    <string name="ad_catalog_title" translatable="false">NordVPN for Gamers</string>
+    <string name="ad_catalog_discount">-74&#37;</string>
+    <string name="ad_catalog_subtitle">Protect ping &amp; unlock region-locked game deals</string>
+    <string name="ad_catalog_price" translatable="false">USD 2.99/mo</string>
+    <string name="ad_catalog_cta">Claim</string>
+
+    <!-- Currency -->
+    <string name="currency_select">Currency: %1$s</string>
+    <string name="currency_sheet_title">Choose currency</string>
+    <string name="currency_sheet_hint">Conversions use the latest saved exchange rates.</string>
+    <string name="currency_close">Close</string>
+    <string name="currency_code_symbol">%1$s (%2$s)</string>
+    <string name="currency_usd">United States dollar</string>
+    <string name="currency_idr">Indonesian rupiah</string>
+    <string name="currency_eur">Euro</string>
+    <string name="currency_gbp">British pound sterling</string>
+    <string name="currency_jpy">Japanese yen</string>
+    <string name="currency_sgd">Singapore dollar</string>
+    <string name="currency_myr">Malaysian ringgit</string>
+    <string name="currency_aud">Australian dollar</string>
+    <string name="currency_cad">Canadian dollar</string>
+
+    <!-- Deals & Cards -->
+    <string name="price_free">FREE</string>
+    <string name="price_was">Was %1$s</string>
+    <string name="alert_saved">Price alert saved.</string>
+    <string name="alert_failed">Could not update the server alert. Please try again.</string>
+    <string name="deals_loading">Loading deals…</string>
+    <string name="deals_loading_more">Fetching more deals…</string>
+    <string name="deals_error">Unable to load deals. Check your connection and try again.</string>
+    <string name="deals_page_error">Unable to load more deals.</string>
+    <string name="deals_empty">No matching deals found.</string>
+    <string name="deals_retry">Retry</string>
+    <string name="deals_catalog">All deals catalog [%1$s]</string>
+    <plurals name="deals_items_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <string name="deals_cached">Showing saved deals. Refresh failed; try again when connected.</string>
+    <string name="deal_discount">Save %1$d&#37;</string>
+    <string name="deal_discount_short">-%1$d&#37;</string>
+    <string name="deal_alert_set">Alert set</string>
+    <string name="deal_set_alert">Set alert</string>
+    <string name="deal_alert_for">Set a price alert for %1$s</string>
+    <string name="deal_alert_active_for">Price alert active for %1$s</string>
+    <string name="deal_claim">Get deal</string>
+    <string name="deal_view_prices">View prices</string>
+    <string name="deal_top_discounts">Top discounts</string>
+    <string name="deal_steam_store">Steam Store</string>
+    <string name="deal_rating_subtitle">Deal rating %1$s &#183; Official store offer</string>
+    <string name="deal_deck_verified_short">Deck: Verified</string>
+    <string name="deal_deck_playable_short">Deck: Playable</string>
+    <string name="deal_deck_unsupported_short">Deck: Unsupported</string>
+
+    <!-- Categories & Watchlist -->
+    <string name="category_top_rated">Top rated</string>
+    <string name="category_best_savings">Best savings</string>
+    <string name="category_under_price">Under %1$s</string>
+    <string name="category_recent">Recent</string>
+    <string name="sidebar_categories">Category presets</string>
+    <string name="watchlist_empty">No active price alerts</string>
+    <string name="watchlist_empty_hint">Set an alert on a game to track its price drops.</string>
+    <string name="watchlist_title">Your price alerts</string>
+    <string name="watchlist_subtitle">Tracking best price across 32 official stores</string>
+    <string name="watchlist_active_badge">● %1$d Active</string>
+    <string name="watchlist_target_label">TARGET</string>
+    <string name="watchlist_current">Current: %1$s</string>
+    <string name="watchlist_away">%1$s away</string>
+    <string name="watchlist_progress">Progress to target</string>
+    <string name="watchlist_armed">Alert armed &amp; active</string>
+    <string name="watchlist_edit_target">Edit Target</string>
+    <string name="watchlist_add">Add</string>
+    <string name="watchlist_steam_sync_badge">⚡ Instant Setup</string>
+    <string name="watchlist_steam_sync_title">Auto-import your Steam Wishlist</string>
+    <string name="watchlist_steam_sync_desc">Import up to 50 games with preset -50% price drop notifications automatically.</string>
+    <string name="watchlist_steam_sync_time">Takes less than 10 seconds</string>
+    <string name="watchlist_steam_connect">Connect Account</string>
+    <string name="watchlist_slots_count">%1$d/5</string>
+    <string name="watchlist_slots_title">Free Alert Slots</string>
+    <string name="watchlist_slots_desc">Upgrade to PRO for unlimited store alerts</string>
+    <string name="watchlist_slots_upgrade">Go Unlimited</string>
+    <string name="saved_tab_notifications">Notifications</string>
+    <string name="watchlist_target">Target: %1$s</string>
+    <string name="watchlist_delete">Delete</string>
+    <string name="watchlist_delete_description">Delete alert for %1$s</string>
+    <plurals name="watchlist_count">
+        <item quantity="one">%1$d active alert</item>
+        <item quantity="other">%1$d active alerts</item>
+    </plurals>
+
+
+    <!-- Filters -->
+    <string name="filter_title">Advanced filters</string>
+    <string name="filter_close">Close</string>
+    <string name="filter_game_title">Game title</string>
+    <string name="filter_apply">Apply filters</string>
+    <string name="filter_reset">Reset</string>
+    <string name="filter_sort">Sort by</string>
+    <string name="filter_sort_rating">Deal rating</string>
+    <string name="filter_sort_title">Title</string>
+    <string name="filter_sort_savings">Savings</string>
+    <string name="filter_sort_price">Price</string>
+    <string name="filter_sort_metacritic">Metacritic</string>
+    <string name="filter_sort_reviews">Reviews</string>
+    <string name="filter_sort_date">Release date</string>
+    <string name="filter_sort_store">Store</string>
+    <string name="filter_sort_recent">Recent</string>
+    <string name="filter_stores">Store</string>
+    <string name="filter_all_stores">All stores</string>
+    <string name="filter_minimum">Minimum price</string>
+    <string name="filter_maximum">Maximum price</string>
+    <string name="filter_price_range">Price range (%1$s)</string>
+    <string name="filter_price_error">Enter valid, nonnegative prices. The minimum must not exceed the maximum.</string>
+    <string name="filter_any">Any</string>
+    <string name="filter_steam_rating">Minimum Steam rating</string>
+    <string name="filter_metacritic">Minimum Metacritic score</string>
+    <string name="filter_score">%1$d or higher</string>
+    <string name="filter_on_sale">Only show items on sale</string>
+
+    <!-- Game Detail -->
+    <string name="detail_close">Close</string>
+    <string name="detail_error">Could not load store prices.</string>
+    <string name="detail_retry">Retry</string>
+    <string name="detail_alert_active">Price alert active</string>
+    <string name="detail_target">Target: %1$s</string>
+    <string name="detail_store_fallback">Store %1$s</string>
+    <string name="detail_tracker_label">PRICE TRACKER</string>
+    <string name="detail_verified">Verified</string>
+    <string name="detail_limited_time">LIMITED TIME</string>
+    <string name="detail_metric_record_low">RECORD LOW</string>
+    <string name="detail_metric_trend">TREND</string>
+    <string name="detail_metric_tracked_by">TRACKED BY</string>
+    <string name="detail_at_record_low">At record low</string>
+    <string name="detail_above_record_low">+%1$s vs low</string>
+    <string name="detail_trend_unchanged">Unchanged</string>
+    <string name="detail_cheapshark" translatable="false">LootTrack Engine</string>
+    <string name="detail_steamdb_sync">14 Verified Stores</string>
+    <string name="detail_store_comparisons">STORE COMPARISONS</string>
+    <plurals name="detail_tracked_count">
+        <item quantity="one">%1$d tracked</item>
+        <item quantity="other">%1$d tracked</item>
+    </plurals>
+    <string name="detail_tap_to_select">Tap card to select</string>
+    <string name="detail_badge_lowest">LOWEST</string>
+    <string name="detail_selected_offer_prefix">Offer: </string>
+    <string name="detail_save_summary">Save %1$s (Save %2$s)</string>
+    <string name="detail_claim_free_on">Claim Free on %1$s</string>
+    <string name="detail_claim_deal_on">Get Deal on %1$s</string>
+    <string name="detail_steamdb_history">SteamDB History</string>
+    <string name="detail_share_receipt">Share Deal Receipt</string>
+    <string name="detail_deck_verified">Deck Verified</string>
+    <string name="detail_deck_playable">Deck Playable</string>
+    <string name="detail_deck_unsupported">Deck Unsupported</string>
+    <string name="detail_official_key">Official Key</string>
+    <string name="detail_regular_retail">Regular Retail</string>
+    <string name="detail_standard_edition">Standard Edition</string>
+    <string name="detail_direct_activation">Direct Activation</string>
+    <string name="detail_drm_free_key">DRM-Free / Steam Key</string>
+    <string name="detail_discount_off">%1$d&#37; OFF</string>
+    <string name="detail_not_available">N/A</string>
+    <string name="detail_discount_badge">-%1$d&#37;</string>
+    <string name="detail_was_prefix">Was </string>
+    <string name="detail_save_bullet"> &#183; Save %1$s</string>
+    <string name="detail_save_amount">Save %1$s</string>
+    <string name="detail_badge_atl">ALL-TIME LOW</string>
+    <string name="detail_cheaper_than_steam">Save %1$s vs Steam</string>
+
+    <!-- Price Alert Sheet -->
+    <string name="price_alert_title">Price alert</string>
+    <string name="price_alert_close">Close</string>
+    <string name="price_alert_any_discount">Any discount</string>
+    <string name="price_alert_target_mode">Target price</string>
+    <string name="price_alert_target">Target price (%1$s)</string>
+    <string name="price_alert_save">Save alert</string>
+    <string name="price_alert_update">Update alert</string>
+    <string name="price_alert_saving">Saving alert…</string>
+    <string name="price_alert_failed">Could not save the alert. Please retry.</string>
+    <string name="price_alert_invalid_email">Enter a valid email address.</string>
+    <string name="price_alert_invalid_target">Enter a nonnegative price up to the equivalent of USD 1,000,000.</string>
+    <string name="price_alert_missing_rate">The exchange rate is unavailable. Try again or choose USD.</string>
+    <string name="price_alert_no_regular">This game has no valid regular price. Choose a target price.</string>
+    <string name="price_alert_missing_game">This deal has no game identifier and cannot be tracked.</string>
+    <string name="price_alert_any_explanation">Notify when a store price is below the game’s regular USD price.</string>
+
+    <!-- Account & Push Notifications -->
+    <string name="account_title">Price notifications</string>
+    <string name="account_hint">Save price targets and enable notifications without signing in. Steam connection is optional.</string>
+    <string name="account_guest_identity">Alerts are saved for this device. No sign-in needed.</string>
+    <string name="account_signed_in">Signed in</string>
+    <string name="account_steam_sign_in">Connect Steam (optional)</string>
+    <string name="account_steam_identity">Signed in with Steam: %1$s</string>
+    <string name="account_sign_out">Sign out</string>
+    <string name="account_verified">Ready for price alerts</string>
+    <string name="account_error">Could not complete this request. Check your details and try again.</string>
+    <string name="account_unavailable">Price notifications are temporarily unavailable. Please try again later.</string>
+    <string name="account_legacy_hint">Older alerts remain on this device. Save them again to enable push notifications.</string>
+    <string name="account_memory_hint">Guest alerts belong to this installation. Clearing app data can remove access to them. Browser and desktop sessions end when the app closes.</string>
+    <string name="push_alert_hint">Enable notifications to receive price alerts on this Android device.</string>
+    <string name="push_enable">Enable price notifications</string>
+    <string name="push_disable">Disable price notifications</string>
+    <string name="push_enabled">Price notifications enabled</string>
+    <string name="push_permission_denied">Notification permission was not granted. You can try again or enable it in system settings.</string>
+
+    <!-- Steam Deck, Library & Wishlist -->
+    <string name="steam_deck_verified">Steam Deck: Verified</string>
+    <string name="steam_deck_playable">Steam Deck: Playable</string>
+    <string name="steam_deck_unsupported">Steam Deck: Unsupported</string>
+    <string name="steam_deck_unknown">Steam Deck: Not rated</string>
+    <string name="steam_deck_filter">Steam Deck: Verified or Playable (checked titles)</string>
+    <string name="steam_import_library">Import library</string>
+    <string name="steam_use_connected">Use my signed-in Steam profile</string>
+    <string name="steam_confirm_profile">Confirm Steam profile</string>
+    <string name="steam_confirm_import">Import this profile</string>
+    <string name="steam_profile_id">SteamID64: %1$s</string>
+    <string name="steam_hide_owned">Hide imported-owned games in deals and wishlist</string>
+    <string name="steam_owned_badge">Owned in imported Steam library</string>
+    <string name="steam_library_source">Imported library: SteamID64 %1$s</string>
+    <string name="steam_library_private">Steam game details are private or unavailable. Your saved library was kept.</string>
+    <string name="steam_library_unavailable">Steam library import is temporarily unavailable. Wishlist import still works.</string>
+    <string name="steam_profile_missing">No Steam profile was found. Check the link or custom profile URL name.</string>
+    <plurals name="steam_library_count">
+        <item quantity="one">%1$d owned game saved locally.</item>
+        <item quantity="other">%1$d owned games saved locally.</item>
+    </plurals>
+    <string name="steam_backlog_badge">STEAM BACKLOG INTEL</string>
+    <string name="steam_backlog_title">Pile of Shame Analyzer</string>
+    <string name="steam_backlog_total">Owned: %1$d</string>
+    <string name="steam_backlog_unplayed">Unplayed: %1$d (%2$d&#37;)</string>
+    <string name="steam_backlog_hours">%1$d hrs played</string>
+    <string name="steam_backlog_next_pick">Next unplayed game:</string>
+    <string name="wishlist_title">Import from a public Steam profile</string>
+    <string name="wishlist_hint">Paste a Steam profile or wishlist link, custom profile URL name, or SteamID64. No sign-in is needed. Confirm the profile before importing. Only public data is available.</string>
+    <string name="wishlist_id">Steam profile link, custom URL name or SteamID64</string>
+    <string name="wishlist_sync">Import wishlist</string>
+    <string name="wishlist_cancel">Cancel</string>
+    <string name="wishlist_tab">Steam imports</string>
+    <string name="wishlist_alerts_tab">Price alerts</string>
+    <string name="wishlist_reading">Reading public Steam data…</string>
+    <string name="wishlist_progress">Checking game %1$d of %2$d…</string>
+    <string name="wishlist_empty">No public wishlist items were returned. The wishlist may be empty or private. Your saved list was kept.</string>
+    <string name="wishlist_error">Could not finish the import. Your saved list was kept. Please retry.</string>
+    <string name="wishlist_source">Saved from SteamID64 %1$s. Prices reflect the last completed import.</string>
+    <string name="wishlist_unmatched">Steam game %1$s</string>
+    <string name="wishlist_claim">View offer</string>
+    <string name="wishlist_view_steam">View on Steam</string>
+    <string name="wishlist_best_price">Best offer: %1$s</string>
+    <string name="wishlist_steam_price">Steam offer: %1$s</string>
+    <string name="wishlist_beats_steam">A different store beats the current Steam offer</string>
+    <string name="wishlist_no_offer">No current LootTrack offer was found. View the game on Steam.</string>
+    <plurals name="wishlist_imported">
+        <item quantity="one">Saved %1$d game locally.</item>
+        <item quantity="other">Saved %1$d games locally.</item>
+    </plurals>
+
+    <!-- Freebies & Giveaways -->
+    <string name="giveaways_title">Freebies radar</string>
+    <plurals name="giveaways_active_count">
+        <item quantity="one">%1$d Active Giveaway</item>
+        <item quantity="other">%1$d Active Giveaways</item>
+    </plurals>
+    <string name="giveaways_total_value_label">TOTAL AVAILABLE VALUE</string>
+    <string name="giveaways_worth">$%1$s</string>
+    <string name="giveaways_100_off">100&#37; OFF</string>
+    <string name="giveaways_refresh">Refresh</string>
+    <string name="giveaways_attribution">LootTrack Freebies Radar</string>
+    <string name="giveaways_filter_all">All Freebies</string>
+    <string name="giveaways_filter_epic">Epic Games</string>
+    <string name="giveaways_filter_steam">Steam</string>
+    <string name="giveaways_filter_gog_prime">GOG &amp; Prime</string>
+    <string name="giveaways_filter_dlc">DLC / Loot</string>
+    <string name="giveaways_featured_label">FEATURED GIVEAWAY</string>
+    <string name="giveaways_limited_time">Limited time offer</string>
+    <string name="giveaways_free_to_keep">FREE TO KEEP</string>
+    <string name="giveaways_expiration_label">OFFER EXPIRATION</string>
+    <string name="giveaways_ends">Ends %1$s</string>
+    <string name="giveaways_free_forever">Free forever</string>
+    <string name="giveaways_active_now">Active Now</string>
+    <string name="giveaways_claim">View &amp; claim giveaway</string>
+    <string name="giveaways_more_live">MORE LIVE GIVEAWAYS</string>
+    <string name="giveaways_view_all">View All (%1$d)</string>
+    <string name="giveaways_claim_short">Claim ↗</string>
+    <string name="giveaways_empty">No active game giveaways right now.</string>
+    <string name="giveaways_error">Refresh failed. Saved offers may have expired; check availability before claiming.</string>
+    <string name="giveaways_push_card_title">Instant Freebie Alerts</string>
+    <string name="giveaways_push_card_desc">Get notified the moment a game becomes 100% free (Epic Games, Steam, GOG).</string>
+    <string name="giveaways_push_card_badge">NO LOGIN REQUIRED</string>
+
+    <!-- Deal Receipt -->
+    <string name="receipt_share">Share or save deal receipt</string>
+    <string name="receipt_title">Deal receipt</string>
+    <string name="receipt_brand" translatable="false">LOOTTRACK</string>
+    <string name="receipt_game">%1$s</string>
+    <string name="receipt_regular">Regular price: USD %1$s</string>
+    <string name="receipt_current">Deal price: USD %1$s</string>
+    <string name="receipt_savings">Potential savings: USD %1$s</string>
+    <string name="receipt_disclaimer">Price snapshot, not proof of purchase. Prices and availability may change.</string>
+    <string name="receipt_source">Prices from LootTrack Engine · lt.dirzaaulia.com</string>
+    <string name="receipt_exporting">Preparing receipt…</string>
+    <string name="receipt_exported">Receipt exported</string>
+    <string name="receipt_error">Could not export the receipt. Please try again.</string>
+    <string name="receipt_close">Close receipt</string>
+
+    <!-- Info & Legal -->
+    <string name="info_app_name" translatable="false">LootTrack</string>
+    <string name="info_tagline">Multi-platform game deals and free game discovery</string>
+    <string name="info_sources_title">Data sources</string>
+    <string name="info_cheapshark">LootTrack Deal Engine indexes verified deals and historical lows directly from official PC and console digital storefronts.</string>
+    <string name="info_gamerpower">LootTrack Freebies Radar monitors official giveaways across Epic Games Store, Steam, GOG, and indie storefronts.</string>
+    <string name="info_currency">FawazAhmed Currency API provides exchange rates. Rates may be cached or unavailable.</string>
+    <string name="info_history">LootTrack embeds a 30-day interactive price history chart and multi-store deal comparisons.</string>
+    <string name="info_developer_title">Developer</string>
+    <string name="info_developer">Developed by Dirza Aulia</string>
+    <string name="info_support_title">Support the developer</string>
+    <string name="info_website">Website</string>
+    <string name="info_website_url" translatable="false">https://dirzaaulia.com</string>
+    <string name="info_kofi" translatable="false">Ko-fi</string>
+    <string name="info_kofi_url" translatable="false">https://ko-fi.com/dirzaaulia</string>
+    <string name="info_saweria" translatable="false">Saweria</string>
+    <string name="info_saweria_url" translatable="false">https://saweria.co/dirzaaulia</string>
+    <string name="info_github" translatable="false">GitHub</string>
+    <string name="info_github_url" translatable="false">https://github.com/dirzaaulia</string>
+    <string name="info_legal_title">Privacy</string>
+    <string name="info_privacy">Privacy policy</string>
+    <string name="info_privacy_url" translatable="false">https://lt.dirzaaulia.com/privacy</string>
+</resources>

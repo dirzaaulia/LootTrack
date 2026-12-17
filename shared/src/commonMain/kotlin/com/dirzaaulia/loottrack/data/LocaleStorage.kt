@@ -4,7 +4,6 @@ import com.dirzaaulia.loottrack.model.AppCurrency
 
 expect fun getSystemDefaultCurrency(): AppCurrency
 
-expect class PreferenceStorage() {
+expect class LegacyPreferenceStorage() {
     fun getString(key: String, defaultValue: String): String
-    fun saveString(key: String, value: String)
 }

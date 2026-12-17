@@ -1,0 +1,13 @@
+{
+  "name": "loottrack-sqlite-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    "./worker.js": "./worker.js"
+  },
+  "dependencies": {
+    "@sqlite.org/sqlite-wasm": "3.50.1-build1"
+  }
+}

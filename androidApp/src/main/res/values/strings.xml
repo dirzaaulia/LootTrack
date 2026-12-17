@@ -1,3 +1,19 @@
 <resources>
-    <string name="app_name">LootTrack</string>
+    <string name="app_name" translatable="false">LootTrack</string>
+
+    <!-- Push Notifications -->
+    <string name="push_price_channel">Price drop alerts</string>
+    <string name="push_price_title">Price drop: %1$s</string>
+    <string name="push_price_body">Now USD %1$s. Tap to view the deal.</string>
+
+    <!-- Quick Settings Tile & App Widget -->
+    <string name="free_games_tile">Free games</string>
+    <string name="free_games_tile_description">Open the LootTrack freebies radar</string>
+    <string name="free_game_widget_name">LootTrack free game radar</string>
+    <string name="free_game_widget_description">Discover a current free game giveaway.</string>
+    <string name="free_game_widget_refresh">Refresh giveaways</string>
+    <string name="free_game_widget_claim">View offer</string>
+    <string name="free_game_widget_attribution">Free game giveaways · LootTrack</string>
+    <string name="free_game_widget_empty">No cached free game</string>
+    <string name="free_game_widget_empty_hint">Tap to open LootTrack and check giveaways.</string>
 </resources>

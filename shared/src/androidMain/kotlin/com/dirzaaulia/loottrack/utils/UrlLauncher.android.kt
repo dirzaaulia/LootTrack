@@ -1,8 +1,10 @@
 package com.dirzaaulia.loottrack.utils
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.util.Log
 
 private var appContext: Context? = null
 
@@ -16,7 +18,9 @@ actual fun openUrl(url: String) {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         appContext?.startActivity(intent)
-    } catch (e: Exception) {
-        // Ignore launch errors
+    } catch (error: ActivityNotFoundException) {
+        Log.w("LootTrackLinks", "No application can open the link", error)
+    } catch (error: SecurityException) {
+        Log.w("LootTrackLinks", "The system blocked the link", error)
     }
 }

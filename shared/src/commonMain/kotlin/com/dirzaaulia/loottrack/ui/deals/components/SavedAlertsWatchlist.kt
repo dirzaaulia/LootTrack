@@ -1,176 +1,135 @@
 package com.dirzaaulia.loottrack.ui.deals.components
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridScope
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import coil3.compose.AsyncImage
 import com.dirzaaulia.loottrack.model.SavedAlert
-import com.dirzaaulia.loottrack.theme.NeonPinkPrimary
+import com.dirzaaulia.loottrack.model.SteamBacklogStats
+import com.dirzaaulia.loottrack.ui.adaptive.ScreenMatrix
+import com.dirzaaulia.loottrack.ui.components.isAdsDisabledGlobal
+import com.dirzaaulia.loottrack.ui.deals.DealsLayoutTokens
+import com.dirzaaulia.loottrack.utils.isWasmPlatform
+import loottrack.shared.generated.resources.Res
+import loottrack.shared.generated.resources.watchlist_empty
+import loottrack.shared.generated.resources.watchlist_empty_hint
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun SavedAlertsWatchlist(
     alerts: List<SavedAlert>,
     formatPrice: (String) -> String,
-    onDeleteAlert: (SavedAlert) -> Unit
+    onDeleteAlert: (SavedAlert) -> Unit,
+    modifier: Modifier = Modifier,
+    steamBacklog: SteamBacklogStats = SteamBacklogStats(),
+    onConnectSteam: (() -> Unit)? = null,
+    onAddAlert: (() -> Unit)? = null,
+    onEditAlert: ((SavedAlert) -> Unit)? = null,
 ) {
-    if (alerts.isEmpty()) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(24.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    text = "NO ACTIVE PRICE ALERTS",
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.5.sp,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Spacer(modifier = Modifier.height(6.dp))
-                Text(
-                    text = "Tap 'ALERT' on any game to track price drops long-term.",
-                    fontSize = 11.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-    } else {
-        LazyColumn(
+    val chunks = remember(alerts) { alerts.chunked(DealCardTokens.LIST_AD_CHUNK_SIZE) }
+    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+        val columns = ScreenMatrix.listColumns(maxWidth, maxHeight, isWasmPlatform)
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(columns),
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            contentPadding = PaddingValues(
+                start = SavedTokens.padding,
+                top = SavedTokens.padding,
+                end = SavedTokens.padding,
+                bottom = DealsLayoutTokens.bottomClearance,
+            ),
+            horizontalArrangement = Arrangement.spacedBy(SavedTokens.spacing),
+            verticalArrangement = Arrangement.spacedBy(SavedTokens.spacing),
         ) {
-            item {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
-                        .border(width = 0.5.dp, color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
-                        .padding(horizontal = 14.dp, vertical = 8.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "PERSISTENT TRACKED ALERTS 24/7",
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.Black,
-                            letterSpacing = 2.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Text(
-                            text = "${alerts.size} ACTIVE",
-                            fontSize = 9.sp,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.sp,
-                            color = NeonPinkPrimary
-                        )
-                    }
-                }
+            item(key = "header", span = { GridItemSpan(columns) }) {
+                SavedAlertsHeader(activeCount = alerts.size, onAddAlert = { onAddAlert?.invoke() })
             }
-
-            items(alerts, key = { it.gameId }) { alert ->
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .border(0.5.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
-                        .background(MaterialTheme.colorScheme.surface)
-                        .padding(14.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(56.dp)
-                                .clip(CircleShape)
-                                .border(1.dp, NeonPinkPrimary, CircleShape)
-                                .background(MaterialTheme.colorScheme.surfaceVariant),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            AsyncImage(
-                                model = alert.thumb,
-                                contentDescription = alert.gameTitle,
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier.fillMaxSize()
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.width(14.dp))
-
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = alert.gameTitle.uppercase(),
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = "TARGET: ${formatPrice(alert.targetPriceUsd)}",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Black,
-                                color = NeonPinkPrimary
-                            )
-                            Text(
-                                text = "NOTIFY TO: ${alert.userEmail}",
-                                fontSize = 9.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.width(8.dp))
-
-                        // Delete Alert Button
-                        Box(
-                            modifier = Modifier
-                                .border(1.dp, MaterialTheme.colorScheme.error)
-                                .clickable { onDeleteAlert(alert) }
-                                .padding(horizontal = 8.dp, vertical = 6.dp)
-                        ) {
-                            Text(
-                                text = "DELETE",
-                                fontSize = 9.sp,
-                                fontWeight = FontWeight.Black,
-                                color = MaterialTheme.colorScheme.error
-                            )
-                        }
-                    }
-                }
+            if (alerts.isEmpty()) {
+                item(key = "empty", span = { GridItemSpan(columns) }) { EmptyWatchlist() }
+            } else {
+                savedAlertsItems(chunks, columns, formatPrice, onDeleteAlert, onEditAlert)
             }
+            savedAlertsTrailers(alerts.size, columns, steamBacklog, onConnectSteam)
+        }
+    }
+}
+
+private fun LazyGridScope.savedAlertsItems(
+    chunks: List<List<SavedAlert>>,
+    columns: Int,
+    formatPrice: (String) -> String,
+    onDeleteAlert: (SavedAlert) -> Unit,
+    onEditAlert: ((SavedAlert) -> Unit)?,
+) {
+    chunks.forEachIndexed { index, group ->
+        items(group, key = { it.gameId }) { alert ->
+            SavedAlertCard(
+                alert = alert,
+                formatPrice = formatPrice,
+                onDelete = onDeleteAlert,
+                onEditTarget = onEditAlert,
+            )
+        }
+        if (!isAdsDisabledGlobal && (index < chunks.lastIndex || chunks.size == 1)) {
+            item(key = "watchlist_ad_$index", span = { GridItemSpan(columns) }) { GridDealAdCard() }
+        }
+    }
+}
+
+private fun LazyGridScope.savedAlertsTrailers(
+    alertsCount: Int,
+    columns: Int,
+    backlog: SteamBacklogStats,
+    onConnectSteam: (() -> Unit)?,
+) {
+    if (backlog.totalOwned > 0) {
+        item(key = "steam_backlog", span = { GridItemSpan(columns) }) {
+            SteamBacklogCard(stats = backlog)
+        }
+    }
+    item(key = "steam_suggestion", span = { GridItemSpan(columns) }) {
+        SteamWishlistSuggestionCard(onConnectSteam = { onConnectSteam?.invoke() })
+    }
+    item(key = "slots_indicator", span = { GridItemSpan(columns) }) {
+        AlertSlotsIndicatorCard(count = alertsCount, onUpgrade = { /* Upgrade to PRO */ })
+    }
+}
+
+@Composable
+private fun EmptyWatchlist(modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier.fillMaxWidth().padding(SavedTokens.padding),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(SavedTokens.tightSpacing),
+        ) {
+            Text(
+                text = stringResource(Res.string.watchlist_empty),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                text = stringResource(Res.string.watchlist_empty_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

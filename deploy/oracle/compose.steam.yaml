@@ -1,0 +1,10 @@
+services:
+  loottrack-backend:
+    environment:
+      STEAM_WEB_API_KEY_FILE: /run/secrets/loottrack_steam_api_key
+    secrets:
+      - loottrack_steam_api_key
+
+secrets:
+  loottrack_steam_api_key:
+    file: ${LOOTTRACK_STEAM_API_KEY_FILE:?Set the private Steam Web API key file}

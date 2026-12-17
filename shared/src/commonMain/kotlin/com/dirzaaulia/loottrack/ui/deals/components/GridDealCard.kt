@@ -1,38 +1,36 @@
 package com.dirzaaulia.loottrack.ui.deals.components
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.dirzaaulia.loottrack.model.CheapSharkDeal
-import com.dirzaaulia.loottrack.theme.CyanAccent
-import com.dirzaaulia.loottrack.theme.ElectricPurpleSecondary
-import com.dirzaaulia.loottrack.theme.NeonPinkPrimary
-import com.dirzaaulia.loottrack.ui.components.BannerAd
+import com.dirzaaulia.loottrack.theme.EmeraldAccent
+import com.dirzaaulia.loottrack.ui.prices.priceComparison
+import loottrack.shared.generated.resources.Res
+import loottrack.shared.generated.resources.deal_alert_set
+import loottrack.shared.generated.resources.deal_discount_short
+import loottrack.shared.generated.resources.deal_rating_subtitle
+import loottrack.shared.generated.resources.deal_view_prices
+import loottrack.shared.generated.resources.price_free
+import loottrack.shared.generated.resources.steam_owned_badge
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun GridDealCard(
@@ -41,140 +39,139 @@ fun GridDealCard(
     formattedNormalPrice: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    isAlertSet: Boolean = false
+    isAlertSet: Boolean = false,
 ) {
-    val savings = deal.savings.toFloatOrNull()?.toInt() ?: 0
-
-    Box(
-        modifier = modifier
-            .height(160.dp)
-            .border(
-                width = if (isAlertSet) 1.dp else 0.5.dp,
-                color = if (isAlertSet) CyanAccent.copy(alpha = 0.8f) else MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
-            )
-            .background(MaterialTheme.colorScheme.surface)
-            .clickable(onClick = onClick)
+    val comparison = priceComparison(deal.salePrice, deal.normalPrice)
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(DealCardTokens.cardCorner),
+        color = DealCardTokens.catalogSurface,
+        border = BorderStroke(DealCardTokens.borderWidth, DealCardTokens.cardBorder),
+        modifier = modifier.fillMaxWidth(),
     ) {
-        // Full Card Artwork Image
-        AsyncImage(
-            model = deal.thumb,
-            contentDescription = deal.title,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
-
-        // Semi-Blur Translucent Dark Gradient Overlay for Readability
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            Color.Transparent,
-                            Color(0xCC0F0C1B),
-                            Color(0xFA0F0C1B)
-                        ),
-                        startY = 0f,
-                        endY = Float.POSITIVE_INFINITY
-                    )
-                )
-        )
-
-        // Top Discount Badge
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopStart)
-                .background(NeonPinkPrimary)
-                .padding(horizontal = 6.dp, vertical = 2.dp)
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(DealCardTokens.cardPadding),
+            horizontalArrangement = Arrangement.spacedBy(DealCardTokens.spacing),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                text = "-$savings%",
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Black,
-                color = Color.White
-            )
-        }
-
-        // Top-Right Alert Active Badge
-        if (isAlertSet) {
-            Box(
+            AsyncImage(
+                model = deal.thumb,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .background(Color(0xFF17122B))
-                    .border(1.dp, CyanAccent)
-                    .padding(horizontal = 6.dp, vertical = 2.dp)
-            ) {
-                Text(
-                    text = "ALERT SET",
-                    fontSize = 8.sp,
-                    fontWeight = FontWeight.Black,
-                    letterSpacing = 0.5.sp,
-                    color = CyanAccent
-                )
-            }
-        }
-
-        // Bottom Text Info Column
-        Column(
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .fillMaxWidth()
-                .padding(10.dp)
-        ) {
-            Text(
-                text = deal.title.uppercase(),
-                fontSize = 12.sp,
-                fontWeight = FontWeight.ExtraBold,
-                letterSpacing = 0.5.sp,
-                color = Color.White,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                    .size(DealCardTokens.catalogThumbSize)
+                    .clip(RoundedCornerShape(DealCardTokens.catalogThumbCorner)),
             )
-
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = formattedSalePrice,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Black,
-                        color = NeonPinkPrimary
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = formattedNormalPrice,
-                        fontSize = 10.sp,
-                        color = Color.White.copy(alpha = 0.6f),
-                        textDecoration = TextDecoration.LineThrough
-                    )
-                }
-            }
+            GridDealSummary(
+                deal = deal,
+                isAlertSet = isAlertSet,
+                discount = comparison?.discount ?: 0,
+                isFree = comparison?.current == 0L,
+                modifier = Modifier.weight(1f),
+            )
+            GridDealPriceColumn(
+                sale = formattedSalePrice,
+                regular = formattedNormalPrice,
+                showRegular = comparison?.regular != null,
+                isFree = comparison?.current == 0L,
+            )
         }
     }
 }
 
 @Composable
-fun GridDealAdCard(
-    modifier: Modifier = Modifier
+private fun GridDealSummary(
+    deal: CheapSharkDeal,
+    isAlertSet: Boolean,
+    discount: Int,
+    isFree: Boolean,
+    modifier: Modifier = Modifier,
 ) {
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(160.dp)
-            .border(
-                width = 1.dp,
-                brush = Brush.horizontalGradient(
-                    listOf(CyanAccent, ElectricPurpleSecondary)
-                ),
-                shape = RectangleShape
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(DealCardTokens.tightSpacing)) {
+        Text(
+            text = deal.title,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(DealCardTokens.badgeSpacing),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            DealDiscountPill(discount = discount, isFree = isFree)
+            val ratingLabel = stringResource(Res.string.deal_rating_subtitle, deal.dealRating)
+            val viewPricesLabel = stringResource(Res.string.deal_view_prices)
+            val subtitle = when {
+                deal.isOwned -> stringResource(Res.string.steam_owned_badge)
+                isAlertSet -> stringResource(Res.string.deal_alert_set)
+                else -> "$ratingLabel • $viewPricesLabel"
+            }
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
-            .background(MaterialTheme.colorScheme.surface)
-    ) {
-        BannerAd(modifier = Modifier.fillMaxSize())
+        }
     }
+}
+
+@Composable
+private fun GridDealPriceColumn(sale: String, regular: String, showRegular: Boolean, isFree: Boolean) {
+    Column(
+        horizontalAlignment = Alignment.End,
+        verticalArrangement = Arrangement.spacedBy(DealCardTokens.tightSpacing),
+    ) {
+        Text(
+            text = sale,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.ExtraBold,
+            color = if (isFree) EmeraldAccent else MaterialTheme.colorScheme.onSurface,
+        )
+        if (showRegular) {
+            Text(
+                text = regular,
+                style = MaterialTheme.typography.labelSmall,
+                textDecoration = TextDecoration.LineThrough,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun DealDiscountPill(discount: Int, isFree: Boolean, modifier: Modifier = Modifier) {
+    if (!isFree && discount <= 0) return
+    val highDiscount = isFree || discount >= DealCardTokens.HIGH_DISCOUNT_THRESHOLD
+    val text = if (isFree) {
+        stringResource(Res.string.price_free)
+    } else {
+        stringResource(Res.string.deal_discount_short, discount)
+    }
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(DealCardTokens.badgeCorner),
+        color = if (highDiscount) DealCardTokens.emeraldBadgeBg else DealCardTokens.indigoBadgeBg,
+        border = BorderStroke(
+            DealCardTokens.borderWidth,
+            if (highDiscount) DealCardTokens.emeraldBadgeBorder else DealCardTokens.indigoBadgeBorder,
+        ),
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            color = if (highDiscount) EmeraldAccent else DealCardTokens.indigoBadgeText,
+            modifier = Modifier.padding(
+                horizontal = DealCardTokens.smallBadgeHorizontal,
+                vertical = DealCardTokens.smallBadgeVertical,
+            ),
+        )
+    }
+}
+
+@Composable
+fun GridDealAdCard(modifier: Modifier = Modifier) {
+    CatalogAdContent(modifier)
 }

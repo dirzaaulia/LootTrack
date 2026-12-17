@@ -1,0 +1,6 @@
+# Merge this rule before the existing catch-all; preserve all Jarvis ingress rules.
+# The existing cloudflared container must already share jarvis_net.
+ingress:
+  - hostname: api.loottrack.com
+    service: http://loottrack-backend:8088
+# Keep the existing remaining ingress entries and catch-all below this rule.

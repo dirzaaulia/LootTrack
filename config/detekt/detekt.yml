@@ -1,0 +1,49 @@
+complexity:
+  LargeClass:
+    allowedLines: 250
+  LongMethod:
+    allowedLines: 40
+  LongParameterList:
+    ignoreDefaultParameters: true
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+
+style:
+  WildcardImport:
+    active: true
+  UnusedImport:
+    active: true
+  MagicNumber:
+    excludes: ['**/*Test/**', '**/test/**', '**/*.kts']
+    ignoreAnnotation: true
+    ignoreEnums: true
+    ignoreLocalVariableDeclaration: false
+    ignoreNamedArgument: false
+  ReturnCount:
+    excludeGuardClauses: true
+
+Compose:
+  ComposableNaming:
+    active: true
+  ComposableParamOrder:
+    active: true
+  ModifierMissing:
+    active: true
+  ModifierNotUsedAtRoot:
+    active: true
+  ModifierReused:
+    active: true
+  ModifierWithoutDefault:
+    active: true
+  MutableStateParam:
+    active: true
+  RememberMissing:
+    active: true
+  ContentSlotReused:
+    active: true
+  ViewModelForwarding:
+    active: true
+  ViewModelInjection:
+    active: true

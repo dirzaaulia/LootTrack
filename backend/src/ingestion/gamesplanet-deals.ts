@@ -95,7 +95,10 @@ export async function ingestGamesplanetDeals(
         if (discountPercent < 5 && saleCents > 0) continue;
 
         const steamAppId = parseSteamAppId(extractTag(block, 'steam_id'));
-        const bannerImage = extractTag(block, 'teaser620') ?? extractTag(block, 'packshot');
+        const steamBanner = steamAppId
+            ? `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${steamAppId}/header.jpg`
+            : null;
+        const bannerImage = steamBanner ?? extractTag(block, 'teaser620') ?? extractTag(block, 'packshot');
         const publisher = extractTag(block, 'publisher');
         const category = extractTag(block, 'category');
         const delivery = extractTag(block, 'delivery_type');

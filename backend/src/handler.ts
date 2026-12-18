@@ -22,9 +22,11 @@ export function createHandler(
             const known = error instanceof HttpError;
             response = json({ success: false, code: known ? error.code : 'UNAVAILABLE' }, known ? error.status : 503);
         }
-        response.headers.delete('Access-Control-Allow-Origin');
-        if (origin) response.headers.set('Access-Control-Allow-Origin', origin);
-        response.headers.set('Vary', 'Origin');
+        if (response.headers.get('Access-Control-Allow-Origin') !== '*') {
+            response.headers.delete('Access-Control-Allow-Origin');
+            if (origin) response.headers.set('Access-Control-Allow-Origin', origin);
+            response.headers.set('Vary', 'Origin');
+        }
         response.headers.set('X-Content-Type-Options', 'nosniff');
         return response;
     };

@@ -11,9 +11,11 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.ImageLoader
 import coil3.compose.setSingletonImageLoaderFactory
+import coil3.map.Mapper
 import coil3.network.ktor3.KtorNetworkFetcherFactory
 import coil3.request.crossfade
 import com.dirzaaulia.loottrack.auth.CloudSessionEffects
+import com.dirzaaulia.loottrack.network.resolvePlatformImageUrl
 import com.dirzaaulia.loottrack.theme.LootTrackTheme
 import com.dirzaaulia.loottrack.ui.deals.DealsScreen
 import com.dirzaaulia.loottrack.ui.splash.SplashScreen
@@ -31,6 +33,11 @@ fun App(
     setSingletonImageLoaderFactory { context ->
         ImageLoader.Builder(context)
             .components {
+                add(
+                    Mapper<String, String> { data, _ ->
+                        resolvePlatformImageUrl(data).takeIf { it != data }
+                    },
+                )
                 add(KtorNetworkFetcherFactory())
             }
             .crossfade(true)

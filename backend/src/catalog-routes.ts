@@ -3,6 +3,7 @@ import type { AffiliateConfig } from './affiliate.ts';
 import { resolveAffiliateUrl } from './affiliate.ts';
 import type { CatalogStore } from './catalog-contracts.ts';
 import { HttpError, json, redirect } from './errors.ts';
+import { handleImageProxy } from './image-proxy.ts';
 import { runIngestionCycle } from './ingestion/ingestion-runner.ts';
 import type { RateLimit } from './rate-limit.ts';
 import { body, deviceToken } from './validation.ts';
@@ -72,6 +73,10 @@ export async function catalogRoute(
             count: stores.length,
             stores,
         });
+    }
+
+    if (path === '/api/v1/image' && (request.method === 'GET' || request.method === 'HEAD')) {
+        return handleImageProxy(request);
     }
 
     const gameDealsMatch = path.match(/^\/api\/v1\/games\/([a-zA-Z0-9_-]+)\/deals$/);
